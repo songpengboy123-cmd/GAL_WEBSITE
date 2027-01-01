@@ -80,6 +80,7 @@ else {
   ok('没开卖时下不了单', (await buy(1)).status === 409);
   ok('缺价格不能开卖', (await shop({ price: null })).status === 400); ok('缺国家不能开卖', (await shop({ countries: [] })).status === 400);
   ok('价格填小数分被拒', (await shop({ price: 1.5 })).status === 400);
+  delete process.env.STRIPE_SECRET_KEY; ok('没接 Stripe 时不能开卖，但能先存价格', (await shop()).status === 400 && (await shop({ open: false })).status === 200);
   process.env.STRIPE_SECRET_KEY = 'sk_live_x'; ok('正式收款时，购买须知没填完不能开卖', (await shop()).status === 400); process.env.STRIPE_SECRET_KEY = 'sk_test_local';
   ok('填齐后能开卖', (await shop()).status === 200);
   // who may enter

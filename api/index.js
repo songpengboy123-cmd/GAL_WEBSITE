@@ -270,6 +270,7 @@ async function saveProduct(b, at) {
   if (!list.every((c) => /^[A-Z]{2}$/.test(c))) return reply({ error: '国家代码是两个大写字母，例如 AU' }, 400);
   const countries = list.join(',') || null;
   if (b.open && !ready({ price, currency, shipping, countries })) return reply({ error: '单价、币种、运费、送货国家都填好，才能开始卖' }, 400);
+  if (b.open && !process.env.STRIPE_SECRET_KEY) return reply({ error: '还没接 Stripe，客户付不了款，先不能开始卖。其他设置可以先保存' }, 400);
   if (b.open && (process.env.STRIPE_SECRET_KEY || '').includes('_live_')) { // real money: the terms must be finished first
     for (const p of ['/policy', '/en/policy']) {
       const page = await fetch(at + p).then((r) => r.text()).catch(() => '');
