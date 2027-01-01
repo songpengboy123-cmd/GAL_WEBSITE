@@ -292,6 +292,14 @@ async function route(request) {
   if (at === 'GET receipt') return receipt(url);
   if (at === 'POST subscribe') return subscribe(request);
   if (at === 'POST stripe') return webhook(request);
+  if (at === 'GET probe') {
+    const host = new URL(process.env.DATABASE_URL).hostname, out = { host, at: process.env.VERCEL_REGION }, t = async (k, f) => { const x = Date.now(); await f(); out[k] = Date.now() - x; };
+    await t('first', () => db.one('select 1')); await t('second', () => db.one('select 1'));
+    await t('six', () => Promise.all([1, 2, 3, 4, 5, 6].map((i) => db.one('select $1::int as i', i))));
+    await t('product', getProduct);
+    await t('tx', () => Promise.all([1, 2, 3, 4].map((i) => db.tx(async (c) => { await c.one('select $1::int as i', i); await c.all('select 1'); }))));
+    return reply(out);
+  }
   if (at === 'GET sweep') { await sweep(); return reply({ ok: true }); } // only tidies what is overdue, so anyone may ask
   if (['POST login', 'POST login/check', 'POST logout'].includes(at)) return login(request, path);
   if (path.startsWith('admin/')) {
