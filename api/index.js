@@ -273,7 +273,7 @@ async function saveProduct(b, at) {
   if (b.open && (process.env.STRIPE_SECRET_KEY || '').includes('_live_')) { // real money: the terms must be finished first
     for (const p of ['/policy', '/en/policy']) {
       const page = await fetch(at + p).then((r) => r.text()).catch(() => '');
-      if (!page || /【待|\[TO /.test(page)) return reply({ error: '现在是正式收款，购买须知里的【待填】要先填完，才能开始卖' }, 400);
+      if (!page || page.includes('data-todo')) return reply({ error: '现在是正式收款，购买须知还没写完，写完才能开始卖' }, 400);
     }
   }
   // only write the stock if nobody bought anything since the page was loaded

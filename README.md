@@ -15,7 +15,7 @@
 
 1. **数据库**：Supabase 新建项目，地区选 Sydney（和 `vercel.json` 里的 `syd1` 一致）。打开 SQL Editor，运行 `db/schema.sql`。
 2. **设置**：Vercel → 项目 → Settings → Environment Variables，按 `.env.example` 填。密钥只填在这里，不要写进代码。先用 Stripe 的测试密钥。
-3. **付款通知**：Stripe → Webhooks，地址填 `https://你的网址/api/stripe`，接口版本 `2026-12-16.endive`，勾选：
+3. **付款通知**：Stripe → Webhooks，地址填 `https://www.geniusaviationlabs.com/api/stripe`（一定要带 www，不带的会被跳转，通知进不来），接口版本 `2026-12-16.endive`，勾选：
    `checkout.session.completed`、`checkout.session.async_payment_succeeded`、`checkout.session.async_payment_failed`、`checkout.session.expired`、`charge.refunded`、`refund.failed`。
    把签名密钥填进 `STRIPE_WEBHOOK_SECRET`。
 4. 改完设置要重新部署一次才生效。
@@ -24,7 +24,7 @@
 
 ## 正式收款前
 
-- 填完 `public/policy.html` 和 `public/en/policy.html` 里的【待填】。没填完时，正式密钥下不能开卖。
+- 写完 `public/policy.html` 和 `public/en/policy.html`。没写完的段落带着 `data-todo`，写好后把它删掉；只要还有一处，正式密钥下就不能开卖。
 - 换成正式的 Stripe 密钥，在正式模式里重新建一次付款通知，再核对库存。
 - Vercel 的免费版不能商用，要换 Pro。
 - 航空公司标志的授权如果不包括网站，把 `public/js/config.js` 里的 `logos` 改成 `orange`。产品画面里的标志要另外换图。
