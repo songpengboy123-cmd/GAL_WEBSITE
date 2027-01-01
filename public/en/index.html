@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genius Aviation Labs</title>
+<meta name="description" content="Genius Aviation Labs is an aviation design studio. Our first product, FlightBoard, is a flight information display for your desk.">
+<link rel="alternate" hreflang="zh" href="https://geniusaviationlabs.com/">
+<link rel="alternate" hreflang="en" href="https://geniusaviationlabs.com/en">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/base.css">
+<style>
+body{margin:0;background:#FFFFFF}
+h1,h2{text-wrap:balance}
+a{color:#14161C}a:hover{color:#A85A0A}
+.flight{transition:background .2s}a.flight:hover{background:#2448C4!important;color:#fff}
+.pick{transition:background .2s}.pick:hover{background:rgba(255,255,255,.18)!important}
+.go{transition:background .2s}.go:hover{background:#F4B36B!important;color:#14161C}
+.only-m{display:none!important}
+.sign{aspect-ratio:88/21}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #E8871E;outline-offset:3px}
+@media (max-width:860px){.sign{aspect-ratio:auto;height:150px}.navl{display:none!important}.sec{padding-top:64px!important;padding-bottom:64px!important}.hd{display:none!important}.c-no{order:1;flex:1 1 auto!important}.c-st{order:2;flex:0 0 auto!important}.c-nm{order:3;flex-basis:100%!important}.c-to{order:4;flex:1 1 auto!important}.c-gt{display:none!important}.btn{flex:1 0 100%!important}.only-d{display:none!important}.only-m{display:block!important}}
+</style>
+<script src="/js/config.js" defer></script>
+<script src="/js/home.js" defer></script>
+</head>
+<body data-lang="en">
+<div style="font-family: Inter, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; color: #14161C; background: #FFFFFF">
+
+<nav style="display: flex; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 24px clamp(20px, 4vw, 56px)">
+<img src="/img/logo_k.svg" alt="Genius Aviation Labs" style="height: 52px; width: auto; display: block">
+<div style="display: flex; gap: clamp(18px, 2.2vw, 32px); align-items: center; font-size: 17px">
+<a class="navl" href="#products" style="text-decoration: none; padding: 12px 0; white-space: nowrap">Product</a>
+<a class="navl" href="#ideas" style="text-decoration: none; padding: 12px 0; white-space: nowrap">Ideas</a>
+<a href="/en/journal" style="text-decoration: none; padding: 12px 0; white-space: nowrap">Journal</a>
+<a class="navl" href="#about" style="text-decoration: none; padding: 12px 0; white-space: nowrap">About</a>
+<a href="/" lang="zh-CN" style="text-decoration: none; padding: 12px 0; white-space: nowrap; font-weight: 700">中文</a>
+</div>
+</nav>
+
+<button type="button" id="sign-btn" aria-label="Little balls with airline logos spell Genius, Aviation, Labs. Press to play it again" style="display: block; width: 100%; border: 0; padding: 0; margin: 0; background: #08090C; cursor: pointer; position: relative; overflow: hidden">
+<img id="sheet" src="/img/balls.webp" alt="" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
+<canvas class="sign" id="sign" style="display: block; width: 100%"></canvas>
+</button>
+<div style="position: relative; margin-top: -1px; background: #08090C; color: #FFFFFF; padding: 4px clamp(20px, 4vw, 56px) 36px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: flex-end">
+<div style="flex: 0 1 460px; min-width: 0">
+<label for="word" style="display: block; font-size: 18px; font-weight: 500; margin-bottom: 10px">Try your airport, or your name</label>
+<div style="display: flex; gap: 10px">
+<input id="word" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PER" aria-describedby="word-note" style="box-sizing: border-box; flex: 1 1 0; min-width: 0; height: 56px; border: 0; border-radius: 6px; padding: 0 16px; font: inherit; font-size: 24px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #14161C; background: #FFFFFF">
+<button class="go" type="button" id="spell" style="flex: 0 0 auto; height: 56px; border: 0; border-radius: 6px; padding: 0 28px; font: inherit; font-size: 19px; font-weight: 500; background: #E8871E; color: #14161C; cursor: pointer">Spell it</button>
+</div>
+</div>
+<div style="display: flex; gap: 10px">
+<button class="pick" type="button" data-word="HKG" style="height: 56px; min-width: 76px; border: 1px solid rgba(255,255,255,.5); border-radius: 6px; padding: 0 16px; font: inherit; font-size: 19px; font-weight: 700; letter-spacing: .04em; background: transparent; color: #FFFFFF; cursor: pointer">HKG</button>
+<button class="pick" type="button" data-word="PER" style="height: 56px; min-width: 76px; border: 1px solid rgba(255,255,255,.5); border-radius: 6px; padding: 0 16px; font: inherit; font-size: 19px; font-weight: 700; letter-spacing: .04em; background: transparent; color: #FFFFFF; cursor: pointer">PER</button>
+<button class="pick" type="button" data-word="SYD" style="height: 56px; min-width: 76px; border: 1px solid rgba(255,255,255,.5); border-radius: 6px; padding: 0 16px; font: inherit; font-size: 19px; font-weight: 700; letter-spacing: .04em; background: transparent; color: #FFFFFF; cursor: pointer">SYD</button>
+</div>
+<div id="word-note" role="status" style="flex: 1 1 280px; font-size: 17px; line-height: 1.6; padding-bottom: 14px">
+<span id="word-bad" hidden style="color: #FFC24A">Letters A to Z only, up to 8.</span>
+<span id="word-ok">This is what FlightBoard does when you switch airports.</span>
+</div>
+</div>
+
+<div style="padding: clamp(40px, 5vw, 76px) clamp(20px, 4vw, 56px) clamp(48px, 5.4vw, 78px)">
+<h1 style="margin: 0; font-size: clamp(38px, 9vw, 130px); line-height: 1.14; font-weight: 700; letter-spacing: -0.03em">Aviation,<br>within arm’s reach</h1>
+<p style="margin: clamp(24px, 2.6vw, 36px) 0 0; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.7; max-width: 30em; color: #3D4148">Genius Aviation Labs is an aviation design studio. Gates, airport signs and the view from a window seat are where our ideas come from.</p>
+</div>
+
+<div id="products" style="background: #08090C; color: #FFFFFF; padding: 40px clamp(20px, 4vw, 56px) 56px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 20px">
+<h2 style="margin: 0; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.2; font-weight: 700">Departures</h2>
+<span style="font-size: 17px; color: #FFC24A">Our products</span>
+</div>
+<div class="hd" style="display: flex; gap: 24px; padding: 0 20px 10px; font-size: 17px; color: #FFC24A">
+<span style="flex: 0 0 130px">Flight</span><span style="flex: 1.9 1 0">Product</span><span style="flex: 0.8 1 0">Destination</span><span style="flex: 0 0 90px">Gate</span><span style="flex: 0 0 170px">Status</span>
+</div>
+<a class="flight" href="/en/flightboard" style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; background: #1B3AA6; color: #FFFFFF; text-decoration: none; padding: 22px 20px">
+<span class="c-no" style="flex: 0 0 130px; font-size: 28px; font-weight: 700; color: #FFE25A">FB-43</span>
+<span class="c-nm" style="flex: 1.9 1 0; font-size: 28px; line-height: 1.35; font-weight: 700">FlightBoard <span style="font-size: 20px; font-weight: 500; white-space: nowrap">flight display for your desk</span></span>
+<span class="c-to" style="flex: 0.8 1 0; font-size: 24px; font-weight: 500">Your desk</span>
+<span class="c-gt" style="flex: 0 0 90px"><span style="display: inline-block; background: #FF9D14; color: #14161C; font-size: 24px; font-weight: 700; padding: 5px 14px">01</span></span>
+<span class="c-st" style="flex: 0 0 170px; font-size: 24px; font-weight: 500" data-state="Please wait →">Boarding →</span>
+</a>
+</div>
+
+<div style="position: relative; overflow: hidden; background: #0C2018; color: #FFFFFF">
+<img src="/img/forest.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(5,22,15,.34)"></div>
+<div class="sec" style="position: relative; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center; padding: 88px clamp(20px, 4vw, 56px)">
+<div style="flex: 1 1 340px; min-width: 0">
+<div style="font-size: 20px; font-weight: 500">Our first product</div>
+<h2 style="margin: 8px 0 0; font-size: clamp(48px, 6.6vw, 96px); line-height: 1.1; font-weight: 700; letter-spacing: -0.03em">FlightBoard</h2>
+<p style="margin: 20px 0 32px; font-size: 22px; line-height: 1.7; max-width: 19em">A flight information display for your desk. Watch the gates of an airport, or the planes passing overhead.</p>
+<a class="go" href="/en/flightboard" style="display: inline-block; background: #FFFFFF; color: #14161C; text-decoration: none; font-size: 20px; font-weight: 500; padding: 17px 32px; border-radius: 6px">Meet FlightBoard →</a>
+</div>
+<div style="flex: 1.35 1 320px; min-width: 0; position: relative; max-width: 700px; aspect-ratio: 1232 / 1280">
+<div aria-hidden="true" style="position: absolute; left: 16%; right: -4%; bottom: 2%; height: 17%; background: #020806; opacity: .6; filter: blur(34px); border-radius: 50%"></div>
+<img src="/img/en_gate.webp" alt="FlightBoard, with a list of flights on the left and a gate on the right" style="position: absolute; inset: 0; width: 100%; height: 100%">
+</div>
+</div>
+</div>
+
+<div id="ideas" class="sec" style="padding: 104px clamp(20px, 4vw, 56px)">
+<h2 style="margin: 0; font-size: clamp(34px, 5.2vw, 76px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 56px">Every idea starts with a departure</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 64px 32px">
+<div>
+<img src="/img/en_gatebig.webp" alt="A gate on the screen" style="display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover">
+<h3 style="margin: 24px 0 8px; font-size: 32px; line-height: 1.3; font-weight: 700">The gate</h3>
+<p style="margin: 0; font-size: 20px; line-height: 1.75; color: #3D4148; max-width: 27em">Before boarding, everyone looks up once: which gate, what time, where to. We wanted to keep that glance.</p>
+</div>
+<div>
+<img src="/img/balls_en.webp" alt="The airport code HKG spelled in little airline logos" style="display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover">
+<h3 style="margin: 24px 0 8px; font-size: 32px; line-height: 1.3; font-weight: 700">The airport code</h3>
+<p style="margin: 0; font-size: 20px; line-height: 1.75; color: #3D4148; max-width: 27em">At Hong Kong airport we saw three-letter codes piled up from little balloons. Ours are airline logos. Switch airports, and they drop in to spell the new one.</p>
+</div>
+<div>
+<img src="/img/en_sign.webp" alt="Focus flight, drawn like an orange airport sign" style="display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover">
+<h3 style="margin: 24px 0 8px; font-size: 32px; line-height: 1.3; font-weight: 700">The wayfinding sign</h3>
+<p style="margin: 0; font-size: 20px; line-height: 1.75; color: #3D4148; max-width: 27em">Big type, a clear icon, one block of orange. You get it at a glance, even when you are running.</p>
+</div>
+<div>
+<img src="/img/contour.webp" alt="The mat, orange contour lines on blue" style="display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover">
+<h3 style="margin: 24px 0 8px; font-size: 32px; line-height: 1.3; font-weight: 700">The window seat</h3>
+<p style="margin: 0; font-size: 20px; line-height: 1.75; color: #3D4148; max-width: 27em">From up there, mountains turn into rings of lines. We laid them out on the desk.</p>
+</div>
+</div>
+</div>
+
+<div style="background: #08090C; color: #FFFFFF; padding: clamp(64px, 7vw, 104px) 0 0">
+<div style="padding: 0 clamp(20px, 4vw, 56px) 56px; display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-end; justify-content: space-between">
+<div>
+<div style="font-size: 20px; font-weight: 500; color: #FFC24A; margin-bottom: 12px">Journal</div>
+<h2 style="margin: 0; font-size: clamp(34px, 5.2vw, 76px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Fifty-odd mats later, <br class="only-d">back to the first</h2>
+</div>
+<a class="go" href="/en/journal" style="display: inline-block; background: #FFFFFF; color: #14161C; text-decoration: none; font-size: 20px; font-weight: 500; padding: 17px 32px; border-radius: 6px">Read the journal →</a>
+</div>
+<img class="only-d" src="/img/wall_d.webp" alt="A wall of more than fifty mat patterns, with orange contours on blue in the middle" style="display: block; width: 100%; height: auto">
+<img class="only-m" src="/img/wall_m.webp" alt="A wall of more than fifty mat patterns, with orange contours on blue in the middle" style="display: block; width: 100%; height: auto">
+</div>
+
+<div id="about" class="sec" style="padding: 120px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 40px 80px">
+<h2 style="margin: 0; font-size: clamp(34px, 5.2vw, 76px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; flex: 1.3 1 340px; min-width: 0">The simplest design often works best</h2>
+<div style="flex: 1 1 320px; min-width: 0; padding-top: 10px">
+<p style="margin: 0 0 20px; font-size: 21px; line-height: 1.8">We only learned to say that after a great many drafts.</p>
+<p style="margin: 0 0 20px; font-size: 21px; line-height: 1.8">Genius Aviation Labs is an aviation design studio. We draw far too many versions, then take things away until only what belongs is left. FlightBoard is our first piece.</p>
+
+</div>
+</div>
+
+<div id="contact" class="sec" style="background: #E8871E; color: #14161C; padding: 88px clamp(20px, 4vw, 56px)">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 80px; align-items: flex-end">
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(34px, 5.2vw, 76px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Hear it before the next departure</h2>
+<p style="margin: 16px 0 0; font-size: 20px; line-height: 1.6; font-weight: 500">We will write when something new is ready.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<div style="flex: 1 1 240px"><label for="eh" style="display: block; font-size: 18px; font-weight: 500; margin-bottom: 8px">Email</label><input id="eh" autocomplete="email" type="email" placeholder="you@example.com" style="box-sizing: border-box; width: 100%; height: 60px; border: 0; border-radius: 6px; padding: 0 18px; font: inherit; font-size: 20px; color: #14161C; background: #FFFFFF"></div>
+<button class="btn" id="tell" type="button" style="flex: 0 1 auto; height: 60px; border: 0; border-radius: 6px; padding: 0 36px; font: inherit; font-size: 20px; font-weight: 500; background: #14161C; color: #FFFFFF; cursor: pointer">Keep me posted</button>
+<div id="tell-msg" role="status" data-ok="Got it. We will write when there is news." data-bad="That email does not look right" data-err="It did not go through. Please try again later" style="flex: 1 0 100%; font-size: 18px; font-weight: 500; min-height: 28px"></div>
+</div>
+</div>
+</div>
+
+<footer style="background: #14161C; color: #C9CBD0; padding: 40px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-end; font-size: 14px; line-height: 1.8"><div style="flex: 1 0 100%; font-size: 16px"><a href="/en/policy" style="display: inline-block; color: #FFFFFF; padding: 8px 0">Buying and shipping</a></div>
+<img src="/img/logo_w.svg" alt="Genius Aviation Labs" style="height: 48px; width: auto; display: block">
+<div>© 2026 Genius Aviation Labs. All rights reserved.<br>Designed and developed by Genius Aviation Labs.<br>Screens show sample data. Always check with the airport and airline before you travel.</div>
+</footer>
+</div>
+</body>
+</html>

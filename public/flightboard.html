@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlightBoard · Genius Aviation Labs</title>
+<meta name="description" content="Genius Aviation Labs，一间航空设计工作室。第一款产品 FlightBoard，是放在桌上的航班信息屏。">
+<link rel="alternate" hreflang="zh" href="https://geniusaviationlabs.com/flightboard">
+<link rel="alternate" hreflang="en" href="https://geniusaviationlabs.com/en/flightboard">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/base.css">
+<style>
+body{margin:0;background:#0C2018}
+a{color:#fff}a:hover{color:#F4B36B}
+.buy{transition:background .2s}.buy:hover{background:#FFE2C2!important;color:#14161C}
+.row{transition:background .2s}.row:hover{background:rgba(255,255,255,.12)}
+.chip{animation:bl 2.4s ease-in-out infinite}
+@keyframes bl{50%{opacity:.8}}
+@media (prefers-reduced-motion:reduce){.chip{animation:none}}
+.spec td,.spec th{border-bottom:1px solid #C9CCCF}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #E8871E;outline-offset:3px}
+@media (max-width:860px){.p-dev{order:-1}.p-info{order:1}.navl{display:none}.rm-t{position:static!important}.rm-i{height:340px!important;object-fit:cover;object-position:44% 100%}.sec{padding-top:72px!important;padding-bottom:72px!important}.btn{flex:1 0 100%!important}}
+</style>
+<script src="/js/product.js" defer></script>
+</head>
+<body data-lang="zh">
+<div style="font-family: Inter, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; color: #14161C; background: #FFFFFF">
+
+<div style="position: relative; overflow: hidden; color: #FFFFFF; background: #0C2018">
+<img src="/img/forest.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(5,22,15,.34)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: #0B1E5B; transition: opacity .6s; opacity: 0" data-bg="2"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: #101114; transition: opacity .6s; opacity: 0" data-bg="3"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: #14233A; transition: opacity .6s; opacity: 0" data-bg="4"></div>
+
+<div style="position: relative; padding: 24px clamp(20px, 4vw, 56px) 72px">
+<nav style="display: flex; gap: 12px 32px; align-items: center; justify-content: space-between">
+<a href="/" aria-label="回到 Genius Aviation Labs 首页" style="display: block"><img src="/img/logo_w.svg" alt="Genius Aviation Labs" style="height: 48px; width: auto; display: block"></a>
+<div style="display: flex; gap: clamp(14px, 2.2vw, 32px); align-items: center; font-size: 16px; white-space: nowrap">
+<a class="navl" href="/" style="text-decoration: none; padding: 12px 0">工作室</a>
+<a class="navl" href="#steps" style="text-decoration: none; padding: 12px 0">怎么用</a>
+<a class="navl" href="#spec" style="text-decoration: none; padding: 12px 0">规格</a>
+<a data-lang href="/en/flightboard" lang="en" style="text-decoration: none; padding: 12px 0; font-weight: 700">EN</a>
+<a data-buy data-open="购买" data-shut="开卖时写信给我" href="/order" style="background: #FFFFFF; color: #14161C; text-decoration: none; font-weight: 500; padding: 13px 24px; border-radius: 6px">购买</a>
+</div>
+</nav>
+
+<h1 style="margin: clamp(28px, 2.6vw, 38px) 0 0; text-align: center; font-size: clamp(46px, 8.4vw, 124px); line-height: 1.12; font-weight: 700; letter-spacing: -0.03em">把机场放在桌上</h1>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px 32px; align-items: flex-end; margin-top: 28px">
+
+<div class="p-info" style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<div>
+<div style="font-size: 17px">航班 Flight</div>
+<div style="font-size: 76px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; margin-left: -4px; white-space: nowrap">FB-43</div>
+</div>
+<div>
+<div style="font-size: 17px">目的地 To</div>
+<div style="font-size: 52px; line-height: 1.2; font-weight: 500">你的书桌</div>
+<div style="font-size: 20px">Your desk</div>
+</div>
+<div style="display: flex; gap: 40px">
+<div><div style="font-size: 17px">登机口 Gate</div><div style="font-size: 44px; line-height: 1.25; font-weight: 500">01</div></div>
+<div><div style="font-size: 17px">批次 Batch</div><div style="font-size: 44px; line-height: 1.25; font-weight: 500">首批</div></div>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.7">FlightBoard，一块桌面航班信息屏。</p>
+</div>
+
+<div class="p-dev" style="flex: 2.5 1 320px; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; width: 100%; max-width: 660px; aspect-ratio: 1232 / 1280">
+<div aria-hidden="true" style="position: absolute; left: 16%; right: -4%; bottom: 2%; height: 17%; background: #020806; opacity: .6; filter: blur(34px); border-radius: 50%"></div>
+<img src="/img/c_gate.webp" class="mode" data-alt="FlightBoard 显示登机口卡片" alt="FlightBoard 显示登机口卡片" style="position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .35s; opacity: 1">
+<img src="/img/c_card.webp" class="mode" data-alt="FlightBoard 显示经典卡片" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .35s; opacity: 0">
+<img src="/img/c_board.webp" class="mode" data-alt="FlightBoard 显示到达出发" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .35s; opacity: 0">
+<img src="/img/c_radar.webp" class="mode" data-alt="FlightBoard 显示飞机雷达" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .35s; opacity: 0">
+<img src="/img/c_focus.webp" class="mode" data-alt="FlightBoard 显示专注飞行" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .35s; opacity: 0">
+</div>
+</div>
+
+<div style="flex: 1.3 1 300px; min-width: 0; display: flex; flex-direction: column">
+<a class="chip" href="/order" style="align-self: flex-start; display: block; background: #E9EFF6; color: #2448A8; text-decoration: none; text-align: center; padding: 14px 36px 16px; border-radius: 6px; margin-bottom: 24px">
+<span data-state="请等候" style="display: block; font-size: 34px; line-height: 1.25; font-weight: 500">正在登机</span>
+<span style="display: block; font-size: 18px" id="chip" data-open="现在下单" data-shut="还没开卖">现在下单</span>
+</a>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 14px 12px; border-bottom: 1px solid rgba(255,255,255,.55)">
+<h2 style="margin: 0; font-size: 20px; font-weight: 500">本登机口后续</h2>
+<span style="font-size: 15px">点一班，换画面</span>
+</div>
+<button class="row" type="button" data-mode="0" aria-pressed="true" style="font: inherit; color: #FFFFFF; text-align: left; background: #C4560F; border: 0; border-bottom: 1px solid rgba(255,255,255,.28); padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; cursor: pointer">
+<span style="font-size: 22px; font-weight: 500">登机口卡片</span>
+<span style="font-size: 16px; align-self: center"><span data-on="显示中" data-off="计划">显示中</span></span>
+<span style="font-size: 15px; line-height: 1.5; grid-column: 1 / -1">左边找航班，右边看登机口</span>
+</button>
+<button class="row" type="button" data-mode="1" aria-pressed="false" style="font: inherit; color: #FFFFFF; text-align: left; background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.28); padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; cursor: pointer">
+<span style="font-size: 22px; font-weight: 500">经典卡片</span>
+<span style="font-size: 16px; align-self: center"><span data-on="显示中" data-off="计划">计划</span></span>
+<span style="font-size: 15px; line-height: 1.5; grid-column: 1 / -1">像站在登机口前，一次看一班</span>
+</button>
+<button class="row" type="button" data-mode="2" aria-pressed="false" style="font: inherit; color: #FFFFFF; text-align: left; background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.28); padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; cursor: pointer">
+<span style="font-size: 22px; font-weight: 500">到达出发</span>
+<span style="font-size: 16px; align-self: center"><span data-on="显示中" data-off="计划">计划</span></span>
+<span style="font-size: 15px; line-height: 1.5; grid-column: 1 / -1">左边到达，右边出发，一页 22 班</span>
+</button>
+<button class="row" type="button" data-mode="3" aria-pressed="false" style="font: inherit; color: #FFFFFF; text-align: left; background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.28); padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; cursor: pointer">
+<span style="font-size: 22px; font-weight: 500">飞机雷达</span>
+<span style="font-size: 16px; align-self: center"><span data-on="显示中" data-off="计划">计划</span></span>
+<span style="font-size: 15px; line-height: 1.5; grid-column: 1 / -1">抬头听见的那架，是谁</span>
+</button>
+<button class="row" type="button" data-mode="4" aria-pressed="false" style="font: inherit; color: #FFFFFF; text-align: left; background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.28); padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; cursor: pointer">
+<span style="font-size: 22px; font-weight: 500">专注飞行</span>
+<span style="font-size: 16px; align-self: center"><span data-on="显示中" data-off="计划">计划</span></span>
+<span style="font-size: 15px; line-height: 1.5; grid-column: 1 / -1">专注 25 分钟，飞到新加坡</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<div style="position: relative; background: #B4B5B7; overflow: hidden">
+<div class="rm-t" style="position: absolute; z-index: 1; left: 0; top: 0; padding: clamp(40px, 6vw, 88px) clamp(20px, 4vw, 56px) 24px; max-width: 760px">
+<h2 style="margin: 0; font-size: clamp(36px, 5.2vw, 76px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">屏幕取下来，也能用</h2>
+<p style="margin: 16px 0 0; font-size: 20px; line-height: 1.7">15 毫米厚，自己站得住，接上 USB-C 就亮。</p>
+</div>
+<img src="/img/rem4.webp" alt="屏幕从外壳里取下来，单独立在旁边" class="rm-i" style="display: block; width: 100%; height: auto">
+</div>
+
+<div style="background: #1F3F8A; color: #FFFFFF; display: flex; flex-wrap: wrap; align-items: stretch">
+<div style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: clamp(48px, 7vw, 104px) clamp(20px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center">
+<h2 style="margin: 0; font-size: clamp(36px, 5.2vw, 76px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">脚下是一张<br>地形图</h2>
+<p style="margin: 20px 0 0; font-size: 20px; line-height: 1.75; max-width: 20em">蓝底，橙色等高线。线越密，山越陡。</p>
+<p style="margin: 12px 0 0; font-size: 20px; line-height: 1.75; max-width: 20em">线条凸起 0.6 毫米，摸得出来。放进底座的浅槽就好，不用胶水和工具。</p>
+</div>
+<img src="/img/contour.webp" alt="蓝底橙色等高线地毯的近景" style="flex: 1.35 1 380px; min-width: 0; display: block; width: 100%; aspect-ratio: 1500 / 1091; object-fit: cover">
+</div>
+
+<div id="steps" class="sec" style="background: #E9EAEB; padding: 104px clamp(20px, 4vw, 56px)">
+<h2 style="margin: 0 0 48px; font-size: clamp(36px, 5.2vw, 76px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">三步登机</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px">
+<div style="border-top: 2px solid #14161C; padding-top: 20px"><div style="font-size: 72px; line-height: 1.1; font-weight: 700">1</div><h3 style="margin: 16px 0 8px; font-size: 26px; font-weight: 500">接上电，连热点</h3><p style="margin: 0; font-size: 18px; line-height: 1.7; color: #4A4E55">用 USB-C 线通电，手机扫一下屏上的二维码。</p></div>
+<div style="border-top: 2px solid #14161C; padding-top: 20px"><div style="font-size: 72px; line-height: 1.1; font-weight: 700">2</div><h3 style="margin: 16px 0 8px; font-size: 26px; font-weight: 500">选你家的 WiFi</h3><p style="margin: 0; font-size: 18px; line-height: 1.7; color: #4A4E55">在手机浏览器里选网络、输密码，不用装 App。</p></div>
+<div style="border-top: 2px solid #14161C; padding-top: 20px"><div style="font-size: 72px; line-height: 1.1; font-weight: 700">3</div><h3 style="margin: 16px 0 8px; font-size: 26px; font-weight: 500">选一座机场</h3><p style="margin: 0; font-size: 18px; line-height: 1.7; color: #4A4E55">输入机场三字码，屏幕换成那里的航班。</p></div>
+</div>
+</div>
+
+<div id="spec" class="sec" style="padding: 104px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 40px 80px">
+<div style="flex: 1 1 300px; min-width: 0">
+<div style="font-size: 18px; color: #4A4E55">机型 Aircraft type</div>
+<h2 style="margin: 4px 0 0; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">FlightBoard<br>FB-43</h2>
+</div>
+<table class="spec" style="flex: 2 1 320px; min-width: 0; width: 100%; border-collapse: separate; border-spacing: 0; overflow: clip; text-align: left; font-size: 19px">
+<tbody>
+<tr><th scope="row" style="width: 26%; padding: 18px 0; font-weight: 500">屏幕</th><td style="width: 74%; padding: 18px 0">4.3 英寸，800 × 480</td></tr>
+<tr><th scope="row" style="padding: 18px 0; font-weight: 500">整机</th><td style="padding: 18px 0">宽 109 × 深 88 × 高 106 毫米</td></tr>
+<tr><th scope="row" style="padding: 18px 0; font-weight: 500">地毯</th><td style="padding: 18px 0">蓝底橙色等高线</td></tr>
+<tr><th scope="row" style="padding: 18px 0; font-weight: 500">供电</th><td style="padding: 18px 0">USB-C</td></tr>
+<tr><th scope="row" style="padding: 18px 0; font-weight: 500">网络</th><td style="padding: 18px 0">2.4 GHz WiFi</td></tr>
+<tr><th scope="row" style="padding: 18px 0; font-weight: 500">语言</th><td style="padding: 18px 0">简体中文、繁体中文、英文</td></tr>
+</tbody>
+</table>
+</div>
+
+<div id="final" style="background: #B3261E; color: #FFFFFF; padding: 88px clamp(20px, 4vw, 56px)">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 80px; align-items: flex-end">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(64px, 8.4vw, 124px); line-height: 1.1; font-weight: 700; letter-spacing: -0.03em">最后召集</h2>
+<p style="margin: 20px 0 0; font-size: 20px; line-height: 1.75; max-width: 25em">盒里有：屏幕、外壳、底座、蓝橙等高线地毯、USB-C 线、螺丝和扳手。零件分开装盒，五步就能装好。</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 24px">
+<div style="font-size: 26px; font-weight: 700">FlightBoard FB-43</div>
+<div id="price" data-soon="还没开卖" data-sold="这一批卖完了" style="font-size: 26px; font-weight: 700"></div>
+</div>
+<a class="buy" data-buy data-open="下单" data-shut="开卖时写信给我" href="/order" style="display: block; text-align: center; background: #FFFFFF; color: #14161C; text-decoration: none; font-size: 22px; font-weight: 500; padding: 18px 32px; border-radius: 6px">下单</a>
+</div>
+</div>
+</div>
+
+<footer style="background: #14161C; color: #C9CBD0; padding: 32px clamp(20px, 4vw, 56px); font-size: 14px; line-height: 1.8"><div style="flex: 1 0 100%; font-size: 16px"><a href="/policy" style="display: inline-block; color: #FFFFFF; padding: 8px 0">购买须知</a></div><a href="/" style="display: inline-block; font-size: 18px; padding: 8px 0 16px; text-decoration: none">← Genius Aviation Labs 工作室首页</a><br>© 2026 Genius Aviation Labs. All rights reserved.<br>Designed and developed by Genius Aviation Labs.<br>画面为演示数据。航班信息仅供参考，出行以机场和航空公司公布的为准。</footer>
+</div>
+</body>
+</html>

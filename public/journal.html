@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计手记 · Genius Aviation Labs</title>
+<meta name="description" content="Genius Aviation Labs，一间航空设计工作室。第一款产品 FlightBoard，是放在桌上的航班信息屏。">
+<link rel="alternate" hreflang="zh" href="https://geniusaviationlabs.com/journal">
+<link rel="alternate" hreflang="en" href="https://geniusaviationlabs.com/en/journal">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/base.css">
+<style>
+body{margin:0;background:#FFFFFF}
+h1,h2{text-wrap:balance}
+a{color:#14161C}a:hover{color:#A85A0A}
+.flight{transition:background .2s}a.flight:hover{background:#2448C4!important;color:#fff}
+.pick{transition:background .2s}.pick:hover{background:rgba(255,255,255,.18)!important}
+.go{transition:background .2s}.go:hover{background:#F4B36B!important;color:#14161C}
+.only-m{display:none!important}
+.sign{aspect-ratio:88/21}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #E8871E;outline-offset:3px}
+@media (max-width:860px){.sign{aspect-ratio:auto;height:150px}.navl{display:none!important}.sec{padding-top:64px!important;padding-bottom:64px!important}.hd{display:none!important}.c-no{order:1;flex:1 1 auto!important}.c-st{order:2;flex:0 0 auto!important}.c-nm{order:3;flex-basis:100%!important}.c-to{order:4;flex:1 1 auto!important}.c-gt{display:none!important}.btn{flex:1 0 100%!important}.only-d{display:none!important}.only-m{display:block!important}}
+</style>
+</head>
+<body data-lang="zh">
+<div style="font-family: Inter, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; color: #14161C; background: #FFFFFF">
+
+<nav style="display: flex; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 24px clamp(20px, 4vw, 56px)">
+<a href="/" style="display: block"><img src="/img/logo_k.svg" alt="Genius Aviation Labs" style="height: 52px; width: auto; display: block"></a>
+<div style="display: flex; gap: clamp(18px, 2.2vw, 32px); align-items: center; font-size: 17px">
+<a class="" href="/flightboard" style="text-decoration: none; padding: 12px 0; white-space: nowrap">产品</a>
+<a class="navl" href="/#ideas" style="text-decoration: none; padding: 12px 0; white-space: nowrap">灵感</a>
+<a href="/journal" style="text-decoration: none; padding: 12px 0; white-space: nowrap">设计手记</a>
+<a class="navl" href="/#about" style="text-decoration: none; padding: 12px 0; white-space: nowrap">关于</a>
+<a href="/en/journal" lang="en" style="text-decoration: none; padding: 12px 0; white-space: nowrap; font-weight: 700">EN</a>
+</div>
+</nav>
+
+<div style="padding: clamp(40px, 5vw, 76px) clamp(20px, 4vw, 56px) clamp(48px, 5vw, 72px)">
+<div style="font-size: 20px; font-weight: 500; margin-bottom: 16px">设计手记</div>
+<h1 style="margin: 0; font-size: clamp(38px, 7.4vw, 108px); line-height: 1.14; font-weight: 700; letter-spacing: -0.03em">五十多块地毯，<br>最后回到第一块</h1>
+<p style="margin: clamp(24px, 2.6vw, 36px) 0 0; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.7; max-width: 30em; color: #3D4148">FlightBoard 的屏幕下面，铺着一块巴掌大的地毯。为了它，我们画了五十多版。</p>
+</div>
+<div style="background: #08090C; padding: clamp(10px, 1vw, 14px) 0">
+<img class="only-d" src="/img/wall_d.webp" alt="五十多款地毯花纹拼成的一面墙，中间是蓝底橙色等高线" style="display: block; width: 100%; height: auto">
+<img class="only-m" src="/img/wall_m.webp" alt="五十多款地毯花纹拼成的一面墙，中间是蓝底橙色等高线" style="display: block; width: 100%; height: auto">
+</div>
+
+<div class="sec" style="padding: 104px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 40px 80px; align-items: flex-start">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">第一块</h2>
+<p style="margin: 20px 0 0; font-size: 20px; line-height: 1.85; max-width: 22em; color: #3D4148">蓝底，金色的等高线，像从舷窗往下看到的山。它是最早画出来的一块。画完我们就放到一边，想看看还有没有更好的。</p>
+</div>
+<div style="flex: 2 1 340px; min-width: 0; display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 32px) clamp(14px, 1.7vw, 24px)">
+<img src="/img/m_first3.webp" alt="第一块地毯：蓝底金色等高线" style="display: block; width: 100%; height: auto; border-radius: 6px">
+</div>
+</div>
+
+<div style="background: #E9EAEB">
+<div class="sec" style="padding: 104px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 40px 80px; align-items: flex-start">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">把机场搬进来</h2>
+<p style="margin: 20px 0 0; font-size: 20px; line-height: 1.85; max-width: 22em; color: #3D4148">跑道、停机位、滑行道上的黄线、跑道边的灯。在机场见过的东西，几乎都试了一遍。</p>
+</div>
+<div style="flex: 2 1 340px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 32px) clamp(14px, 1.7vw, 24px)">
+<figure style="margin: 0"><img src="/img/m_runway.webp" alt="跑道入口" style="display: block; width: 100%; height: auto; border-radius: 6px"><figcaption style="margin-top: 10px; font-size: 18px">跑道入口</figcaption></figure>
+<figure style="margin: 0"><img src="/img/m_hold.webp" alt="等待线" style="display: block; width: 100%; height: auto; border-radius: 6px"><figcaption style="margin-top: 10px; font-size: 18px">等待线</figcaption></figure>
+<figure style="margin: 0"><img src="/img/m_stand.webp" alt="停机位" style="display: block; width: 100%; height: auto; border-radius: 6px"><figcaption style="margin-top: 10px; font-size: 18px">停机位</figcaption></figure>
+<figure style="margin: 0"><img src="/img/m_papi.webp" alt="进近指示灯" style="display: block; width: 100%; height: auto; border-radius: 6px"><figcaption style="margin-top: 10px; font-size: 18px">进近指示灯</figcaption></figure>
+</div>
+</div>
+</div>
+
+<div class="sec" style="padding: 104px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 40px 80px; align-items: flex-start">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">做减法</h2>
+<p style="margin: 20px 0 0; font-size: 20px; line-height: 1.85; max-width: 22em; color: #3D4148">后来我们换了个方向：只要简约的，不一定非得和航空有关。于是有了落日、枯山水、细条纹。</p>
+</div>
+<div style="flex: 2 1 340px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.2vw, 32px) clamp(14px, 1.7vw, 24px)">
+<figure style="margin: 0"><img src="/img/m_sunset.webp" alt="落日" style="display: block; width: 100%; height: auto; border-radius: 6px"><figcaption style="margin-top: 10px; font-size: 18px">落日</figcaption></figure>
+<figure style="margin: 0"><img src="/img/m_zen.webp" alt="枯山水" style="display: block; width: 100%; height: auto; border-radius: 6px"><figcaption style="margin-top: 10px; font-size: 18px">枯山水</figcaption></figure>
+<figure style="margin: 0"><img src="/img/m_pin.webp" alt="细条纹" style="display: block; width: 100%; height: auto; border-radius: 6px"><figcaption style="margin-top: 10px; font-size: 18px">细条纹</figcaption></figure>
+<figure style="margin: 0"><img src="/img/m_ring.webp" alt="圆角框" style="display: block; width: 100%; height: auto; border-radius: 6px"><figcaption style="margin-top: 10px; font-size: 18px">圆角框</figcaption></figure>
+</div>
+</div>
+
+<div class="sec" style="background: #1F3F8A; color: #FFFFFF; padding: 104px clamp(20px, 4vw, 56px)">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 80px; align-items: flex-end; margin-bottom: 56px">
+<h2 style="margin: 0; font-size: clamp(34px, 5.2vw, 76px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; flex: 1 1 320px">回到第一块</h2>
+<p style="margin: 0; flex: 1.2 1 320px; font-size: 21px; line-height: 1.8">兜了一大圈，再看最早那块等高线，还是它。我们只改了两处：金线换成橙色，线条画粗一点。</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px">
+<figure style="margin: 0"><img src="/img/m_first3.webp" alt="最早的一块" style="display: block; width: 100%; height: auto; border: 3px solid #FFFFFF; box-sizing: border-box"><figcaption style="margin-top: 12px; font-size: 20px">最早的一块</figcaption></figure>
+<figure style="margin: 0"><img src="/img/m_final.webp" alt="现在的这块" style="display: block; width: 100%; height: auto; border: 3px solid #FFFFFF; box-sizing: border-box"><figcaption style="margin-top: 12px; font-size: 20px">现在的这块</figcaption></figure>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; background: #E9EAEB">
+<img src="/img/contour.webp" alt="蓝底橙色等高线地毯" style="flex: 1.35 1 380px; min-width: 0; display: block; width: 100%; aspect-ratio: 1500 / 1091; object-fit: cover">
+<div style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: clamp(48px, 6vw, 88px) clamp(20px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 32px">
+<h2 style="margin: 0; font-size: clamp(30px, 3vw, 44px); line-height: 1.3; font-weight: 700; letter-spacing: -0.02em">现在，每一台 FlightBoard<br>都铺着它</h2>
+<a class="go" href="/flightboard" style="display: inline-block; background: #14161C; color: #FFFFFF; text-decoration: none; font-size: 20px; font-weight: 500; padding: 17px 32px; border-radius: 6px">了解 FlightBoard →</a>
+</div>
+</div>
+
+<footer style="background: #14161C; color: #C9CBD0; padding: 40px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-end; font-size: 14px; line-height: 1.8"><div style="flex: 1 0 100%; font-size: 16px"><a href="/policy" style="display: inline-block; color: #FFFFFF; padding: 8px 0">购买须知</a></div>
+<img src="/img/logo_w.svg" alt="Genius Aviation Labs" style="height: 48px; width: auto; display: block">
+<div>© 2026 Genius Aviation Labs. All rights reserved.<br>Designed and developed by Genius Aviation Labs.<br>画面为演示数据，出行以机场和航空公司公布的为准。</div>
+</footer>
+</div>
+</body>
+</html>

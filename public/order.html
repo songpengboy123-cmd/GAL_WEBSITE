@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>办理登机 · Genius Aviation Labs</title>
+<meta name="description" content="Genius Aviation Labs，一间航空设计工作室。第一款产品 FlightBoard，是放在桌上的航班信息屏。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/base.css">
+<style>
+body{margin:0}a{color:#14161C}a:hover{color:#A85A0A}
+.go2{transition:background .2s}.go2:hover{background:#3A3F4A!important;color:#FFFFFF}.go2:disabled{opacity:.55;cursor:default!important}
+.st:disabled{opacity:.4;cursor:default!important}
+button:focus-visible,a:focus-visible{outline:3px solid #E8871E;outline-offset:3px}
+</style>
+<script src="/js/order.js" defer></script>
+</head>
+<body data-lang="zh">
+<div style="font-family: Inter, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; color: #14161C; background: #FFFFFF; min-height: 100vh">
+<nav style="display: flex; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 24px clamp(20px, 4vw, 56px)">
+<a href="/" style="display: block"><img src="/img/logo_k.svg" alt="Genius Aviation Labs" style="height: 52px; width: auto; display: block"></a>
+<a href="/flightboard" style="font-size: 17px; text-decoration: none; padding: 12px 0">← 回产品页</a>
+</nav>
+<main id="order" data-s='{"free": "包邮", "to": "可以送到：", "closed": "还没开卖。留下邮箱，开卖时写信给你。", "closedb": "留邮箱", "soldout": "这一批卖完了。留下邮箱，下一批到了写信给你。", "wait": "你有几张订单还没付款，半小时后再试。", "fail": "付款页没打开，稍后再试。", "load": "正在打开付款页", "net": "网络连不上，刷新再试。", "units": "台", "pay": "去付款"}' style="background: #E9EAEB; padding: clamp(36px, 4.4vw, 64px) clamp(20px, 4vw, 56px) clamp(56px, 6vw, 88px)">
+<h1 style="margin: 0; font-size: clamp(42px, 6vw, 84px); line-height: 1.14; font-weight: 700; letter-spacing: -0.03em; margin-bottom: clamp(28px, 3vw, 44px)">办理登机</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start">
+<div style="flex: 1.2 1 320px; min-width: 0; max-width: 640px">
+<div id="closed" hidden><p id="closed-t" style="margin: 0 0 24px; font-size: 22px; line-height: 1.7"></p><a class="go2" href="/#contact" style="display: block; width: 100%; box-sizing: border-box; text-align: center; border: 0; border-radius: 6px; padding: 18px; font: inherit; font-size: 21px; font-weight: 500; background: #14161C; color: #FFFFFF; text-decoration: none; cursor: pointer; max-width: 320px">留邮箱</a></div>
+<div id="form" hidden>
+<h2 style="margin: 0 0 16px; font-size: 26px; line-height: 1.3; font-weight: 700">几台</h2>
+<div style="display: flex; gap: 10px; align-items: center; margin-bottom: 32px">
+<button class="st" id="less" type="button" aria-label="少一台" style="width: 56px; height: 56px; border: 1px solid #8A8E96; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 26px; color: #14161C; cursor: pointer">−</button>
+<div id="qty" aria-live="polite" style="min-width: 64px; text-align: center; font-size: 28px; font-weight: 700">1</div>
+<button class="st" id="more" type="button" aria-label="多一台" style="width: 56px; height: 56px; border: 1px solid #8A8E96; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 26px; color: #14161C; cursor: pointer">+</button>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: 1px solid #C0C3C7; font-size: 20px"><span>单价</span><span id="l-price"></span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: 1px solid #C0C3C7; font-size: 20px"><span>运费</span><span id="l-ship"></span></div>
+<div style="display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: 1px solid #C0C3C7; font-size: 26px; font-weight: 700"><span>合计</span><span id="l-total"></span></div>
+<button class="go2" id="pay" type="button" style="display: block; width: 100%; box-sizing: border-box; text-align: center; border: 0; border-radius: 6px; padding: 18px; font: inherit; font-size: 21px; font-weight: 500; background: #14161C; color: #FFFFFF; text-decoration: none; cursor: pointer; margin-top: 28px">去付款</button>
+<div id="msg" role="alert" style="margin-top: 14px; font-size: 18px; line-height: 1.6; color: #B3261E"></div>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.7; color: #3D4148">下一页由 Stripe 安全收款，收件地址和电话也在那里填。</p>
+<p id="to" style="margin: 8px 0 0; font-size: 17px; line-height: 1.7; color: #3D4148"></p>
+<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.7"><a href="/policy">购买须知</a></p>
+</div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; max-width: 560px">
+<div style="background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<div style="background: #E8871E; padding: 18px 28px; font-size: 20px; font-weight: 700">登机牌</div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<div style="min-width: 0"><div style="font-size: 15px; color: #4A4E55">旅客</div><div id="p-name" style="font-size: 36px; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere">你</div></div>
+<div style="min-width: 0"><div style="font-size: 15px; color: #4A4E55">目的地</div><div id="p-city" style="font-size: 28px; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere">你的书桌</div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div style="min-width: 0"><div style="font-size: 15px; color: #4A4E55">航班</div><div id="p-fl" style="font-size: 24px; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere">FB-43</div></div>
+<div style="min-width: 0"><div style="font-size: 15px; color: #4A4E55">登机口</div><div id="p-gate" style="font-size: 24px; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere">01</div></div>
+<div style="min-width: 0"><div style="font-size: 15px; color: #4A4E55">数量</div><div id="p-n" style="font-size: 24px; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere">1</div></div>
+</div>
+</div>
+<div style="border-top: 2px dashed #8A8E96; margin: 0 28px"></div>
+<div style="padding: 24px 28px 28px; display: flex; flex-wrap: wrap; gap: 16px 24px; justify-content: space-between; align-items: flex-end">
+<div><div style="font-size: 15px; color: #4A4E55">订单号</div><div id="p-no" style="font-size: 20px; font-weight: 700">付款后生成</div></div>
+<div id="p-total" style="font-size: 26px; font-weight: 700"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+<footer style="background: #14161C; color: #C9CBD0; padding: 40px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-end; font-size: 14px; line-height: 1.8"><div style="flex: 1 0 100%; font-size: 16px"><a href="/policy" style="display: inline-block; color: #FFFFFF; padding: 8px 0">购买须知</a></div>
+<img src="/img/logo_w.svg" alt="Genius Aviation Labs" style="height: 48px; width: auto; display: block">
+<div>© 2026 Genius Aviation Labs. All rights reserved.<br>Designed and developed by Genius Aviation Labs.<br></div>
+</footer>
+</div>
+</body>
+</html>

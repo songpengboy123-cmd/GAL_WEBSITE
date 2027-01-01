@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>订单后台 · Genius Aviation Labs</title>
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/admin.css">
+<script src="/js/admin.js" defer></script>
+</head>
+<body>
+<header>
+<img src="/img/logo_w.svg" alt="Genius Aviation Labs">
+<nav hidden><button type="button" data-tab="orders" aria-pressed="true">订单</button><button type="button" data-tab="goods" aria-pressed="false">商品</button><button type="button" data-tab="subs" aria-pressed="false">邮箱名单</button></nav>
+<span id="who"></span><button id="out" type="button" hidden>退出</button>
+</header>
+<div id="alert" role="alert" hidden></div>
+
+<main id="login" class="page" hidden>
+<form class="card" id="login-form" novalidate>
+<h1>登录后台</h1>
+<div id="step-1"><label for="l-mail">邮箱</label><input id="l-mail" type="email" autocomplete="email"></div>
+<div id="step-2" hidden><label for="l-code">验证码</label><input id="l-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><p class="soft">如果这个邮箱能进后台，验证码已经寄出，10 分钟内有效。</p></div>
+<div id="l-msg" class="err" role="alert"></div>
+<div class="row"><button class="dk" id="l-go" type="submit">寄验证码</button><button class="lt" id="l-back" type="button" hidden>换个邮箱</button></div>
+</form>
+</main>
+
+<div id="orders" class="wrap" hidden>
+<main class="list">
+<div class="top"><h1>订单</h1><input id="q" type="search" aria-label="搜索订单" placeholder="订单号、收件人、单号、序列号"></div>
+<div class="filters" id="filters"></div>
+<div class="table"><div class="grid head"><span>订单号</span><span>收件人</span><span>下单时间</span><span>数量</span><span>金额</span><span>快递</span><span>状态</span></div><div id="rows"></div></div>
+</main>
+<aside id="detail" aria-label="订单详情" hidden></aside>
+</div>
+
+<main id="goods" class="page" hidden>
+<h1>商品</h1>
+<form class="card" id="goods-form" novalidate>
+<div class="row between"><h2>FlightBoard FB-43</h2><div class="row"><span id="open-t"></span><button class="lt" id="open-b" type="button"></button></div></div>
+<div class="fields">
+<div><label for="g-price">单价</label><input id="g-price" type="text" inputmode="decimal"></div>
+<div><label for="g-cur">币种</label><select id="g-cur"><option value="">请选择</option></select></div>
+<div><label for="g-ship">运费，每单</label><input id="g-ship" type="text" inputmode="decimal"></div>
+<div><label for="g-stock">库存（台）</label><input id="g-stock" type="text" inputmode="numeric"></div>
+<div><label for="g-per">每单最多（台）</label><input id="g-per" type="text" inputmode="numeric"></div>
+</div>
+<div><label for="g-to">送到哪些国家和地区</label><input id="g-to" type="text" placeholder="两位代码，逗号隔开，例如 AU, HK"><p id="g-names" class="soft"></p></div>
+<div id="g-msg" role="status"></div>
+<button class="dk" type="submit">保存</button>
+</form>
+</main>
+
+<main id="subs" class="page" hidden>
+<div class="top"><h1>邮箱名单</h1><button class="lt" id="copy" type="button">复制全部</button></div>
+<div class="card" id="subs-list"></div>
+</main>
+</body>
+</html>
