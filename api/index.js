@@ -1,5 +1,5 @@
 // The whole shop behind /api. Static pages are in /public.
-import { db } from '../lib/db.js';
+import { db, lookAtAddress } from '../lib/db.js';
 import { stripe, verifyWebhook } from '../lib/stripe.js';
 import { orderMail, tellOwner, addContact, canMail, orderNo } from '../lib/mail.js';
 import { sign, sendCode, checkCode, who as signedIn, logout } from '../lib/login.js';
@@ -309,6 +309,7 @@ export default {
   async fetch(request) {
     try { return await route(request); } catch (e) {
       console.error(request.method, new URL(request.url).pathname, e.stack || e);
+      if (e.code === '28P01' || /password|tenant|ENOTFOUND|Invalid URL/i.test(e.message)) console.error('DATABASE_URL:', lookAtAddress().join('; '));
       return reply({ error: '出错了' }, 500); // Stripe retries a webhook that gets a 500
     }
   },
