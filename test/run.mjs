@@ -39,7 +39,7 @@ const sign = (body, t = Math.floor(Date.now() / 1000), key = WH) => `t=${t},v1=$
 const hook = (type, object, header) => { const body = JSON.stringify({ id: 'evt_' + randomBytes(6).toString('hex'), type, data: { object } }); return fetch(SITE + '/api/stripe', { method: 'POST', body, headers: { 'Stripe-Signature': header === undefined ? sign(body) : header(body) } }); };
 const sqlc = postgres(DB, { onnotice: () => {} }), sql = (t) => sqlc.unsafe(t);
 await sql('drop schema if exists shop cascade'); await sql(readFileSync('db/schema.sql', 'utf8')); await sql(readFileSync('db/schema.sql', 'utf8'));
-Object.assign(process.env, { DATABASE_URL: DB, STRIPE_SECRET_KEY: 'sk_test_local', STRIPE_WEBHOOK_SECRET: WH, STRIPE_BASE: TEAM, RESEND_BASE: TEAM, RESEND_API_KEY: 're_local', MAIL_FROM: 'Test <a@example.com>', ADMIN_EMAIL: 'Boss@example.com, second@example.com' });
+Object.assign(process.env, { DATABASE_URL: DB, STRIPE_SECRET_KEY: 'sk_test_local', STRIPE_WEBHOOK_SECRET: WH, STRIPE_BASE: TEAM, RESEND_BASE: TEAM, RESEND_API_KEY: 're_local', MAIL_FROM: 'Test <a@example.com>', ADMIN_EMAIL: 'Boss@example.com, second@example.com', SHOP_URL: SITE, ADMIN_HOST: 'office.test' });
 const { default: api } = await import('../api/index.js');
 
 // what Vercel does with /public and vercel.json
@@ -98,6 +98,9 @@ else {
   d = await (await post('login', { email: 'boss@example.com' })).json(); await sql("update shop.codes set at = now() - interval '11 minutes'"); ok('验证码 10 分钟过期', (await post('login/check', { id: d.id, code: codeIn(codes().at(-1)) })).status === 403);
   await sql('delete from shop.codes'); r = []; for (let i = 0; i < 7; i++) r.push((await post('login', { email: 'boss@example.com' })).status); ok('一小时最多要 6 次验证码', r.at(-1) === 429 && r[5] === 200, r.join());
   ok('别的网站不能代发后台操作', (await A('product', PRODUCT, { Origin: 'https://evil.example' })).status === 403 && (await A('product', PRODUCT, { 'X-Admin': '0' })).status === 403);
+  const office = { 'X-Forwarded-Host': 'office.test', Origin: 'http://office.test' };
+  await sql('delete from shop.codes'); ok('后台网址能用后台', (await A('data', null, office)).status === 200 && (await post('login', { email: 'stranger@example.com' }, office)).status === 200);
+  ok('后台网址上没有商店', (await buy(1, office)).status === 404 && (await fetch(SITE + '/api/product', { headers: office })).status === 404);
   // order
   ok('数量不对被拒', (await Promise.all([0, 4, 1.5, -1, '2', null].map((q) => buy(q)))).every((x) => x.status === 400));
   ok('别的网站不能代下单', (await buy(1, { Origin: 'https://evil.example' })).status === 403);
@@ -151,7 +154,7 @@ else {
   await sub('a@b.co'); await sub('A@b.co '); ok('留邮箱，不重复，格式不对被拒', (await state()).subscribers.length === 1 && contacts.length === 1 && (await sub('nope')).status === 400);
   ok('不存在的页面是 404', (await fetch(SITE + '/nothing')).status === 404 && (await fetch(SITE + '/api/nothing')).status === 404);
   ok('页面里看不到的 ?p= 写法也走同一套检查', (await fetch(SITE + '/api/index?p=product')).status === 200);
-  ok('老板收到新订单通知', mails.some((m) => m.to[0] === 'boss@example.com' && m.subject.includes('新订单') && m.text.includes(SITE + '/admin')));
+  ok('老板收到新订单通知', mails.some((m) => m.to[0] === 'boss@example.com' && m.subject.includes('新订单') && m.text.includes('https://office.test/admin')));
   ok('邮件里客户写的字不会变成代码', toBuyer()[0].html.includes('&#60;b&#62;'));
   for (const p of ['/admin', '/', '/en', '/flightboard', '/en/flightboard', '/journal', '/en/journal', '/order', '/en/order', '/done', '/en/done', '/policy', '/en/policy']) { r = await fetch(SITE + p); if (r.status !== 200 || !r.headers.get('content-security-policy')) ok('页面 ' + p, false, r.status); }
   console.log(bad ? `\n${bad} 项失败` : '\n全部通过');

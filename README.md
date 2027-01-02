@@ -5,7 +5,7 @@
 | 在哪里 | 是什么 |
 | --- | --- |
 | `public/` | 网页，中文在外层，英文在 `public/en/` |
-| `public/admin.html` | 订单后台，地址是 `/admin` |
+| `public/admin.html` | 订单后台，地址是 https://geniusaviationlabs.spmanagement.top |
 | `api/index.js` | 下单、付款通知、后台接口 |
 | `lib/` | 数据库、Stripe、邮件、后台登录 |
 | `db/schema.sql` | 数据库的表，可以重复运行 |
@@ -19,7 +19,7 @@
    `checkout.session.completed`、`checkout.session.async_payment_succeeded`、`checkout.session.async_payment_failed`、`checkout.session.expired`、`charge.refunded`、`refund.failed`。
    把签名密钥填进 `STRIPE_WEBHOOK_SECRET`。
 4. 改完设置要重新部署一次才生效。
-5. 打开 `/admin`，用邮箱验证码登录。在“商品”里填价格、币种、运费、库存、送货国家，点“开始卖”。
+5. 打开后台，用邮箱验证码登录。在“商品”里填价格、币种、运费、库存、送货国家，点“开始卖”。
 6. 用 Stripe 的测试卡买一台，再发货、退款各走一遍。后台会标明“测试付款，不要发货”。
 
 ## 正式收款前

@@ -2,6 +2,7 @@
 import { db, lookAtAddress } from '../lib/db.js';
 import { stripe, verifyWebhook } from '../lib/stripe.js';
 import { orderMail, tellOwner, addContact, canMail, orderNo } from '../lib/mail.js';
+import { SHOP, isAdminHost, isLocal } from '../lib/hosts.js';
 import { sign, sendCode, checkCode, who as signedIn, logout } from '../lib/login.js';
 
 const reply = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers } });
@@ -96,7 +97,7 @@ async function sync(o, why = '30 分钟没付款，自动取消', who = null) {
     });
     const fresh = await getOrder(o.no);
     if (won) {
-      const [sent] = await Promise.all([orderMail('paid', fresh), tellOwner(fresh, s.success_url ? new URL(s.success_url).origin : '')]);
+      const [sent] = await Promise.all([orderMail('paid', fresh), tellOwner(fresh)]);
       await log(db, o.no, sent);
     }
     return fresh;
@@ -202,7 +203,7 @@ async function adminApi(request, path, who) {
   if (request.method !== 'POST' || !sameSite(request) || request.headers.get('x-admin') !== '1') return reply({ error: '请求不对' }, 403);
   const b = await body(request);
   if (!b) return reply({ error: '请求不对' }, 400);
-  if (path === 'product') return saveProduct(b, site(request));
+  if (path === 'product') return saveProduct(b);
 
   const o = Number.isInteger(b.no) && b.no > 0 && b.no < 2 ** 31 ? await getOrder(b.no) : null;
   if (!o) return reply({ error: '没有这个订单' }, 404);
@@ -257,7 +258,7 @@ async function adminApi(request, path, who) {
   return reply({ error: '没有这个操作' }, 404);
 }
 
-async function saveProduct(b, at) {
+async function saveProduct(b) {
   const whole = (v, min, max) => (v === null ? null : Number.isInteger(v) && v >= min && v <= max ? v : undefined);
   const price = whole(b.price, 50, 99999900), shipping = whole(b.shipping, 0, 9999900), stock = whole(b.stock, 0, 100000), per = whole(b.per_order, 1, 50);
   const currency = b.currency === null ? null : CURRENCIES.includes(b.currency) ? b.currency : undefined;
@@ -273,7 +274,7 @@ async function saveProduct(b, at) {
   if (b.open && !process.env.STRIPE_SECRET_KEY) return reply({ error: '还没接 Stripe，客户付不了款，先不能开始卖。其他设置可以先保存' }, 400);
   if (b.open && (process.env.STRIPE_SECRET_KEY || '').includes('_live_')) { // real money: the terms must be finished first
     for (const p of ['/policy', '/en/policy']) {
-      const page = await fetch(at + p).then((r) => r.text()).catch(() => '');
+      const page = await fetch(SHOP + p).then((r) => r.text()).catch(() => '');
       if (!page || page.includes('data-todo')) return reply({ error: '现在是正式收款，购买须知还没写完，写完才能开始卖' }, 400);
     }
   }
@@ -286,7 +287,9 @@ async function route(request) {
   const url = new URL(request.url), m = request.method;
   // vercel.json sends every /api/… here; the original path is in the address, or else in ?p=
   const path = /^\/api(\/index)?\/?$/.test(url.pathname) ? url.searchParams.get('p') || '' : url.pathname.slice(5);
-  const at = `${m} ${path}`;
+  const at = `${m} ${path}`, host = new URL(site(request)).host, office = path.startsWith('admin/') || /^(login|login\/check|logout)$/.test(path);
+  // at the back office address there is no shop
+  if (!isLocal(host) && isAdminHost(host) && !office && at !== 'GET health') return reply({ error: 'not found' }, 404);
   if (at === 'GET product') return product();
   if (at === 'POST checkout') return checkout(request);
   if (at === 'GET receipt') return receipt(url);
