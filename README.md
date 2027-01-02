@@ -13,7 +13,7 @@
 
 ## 第一次上线
 
-1. **数据库**：Supabase 新建项目，现在在新加坡（ap-southeast-1），所以 `vercel.json` 里的地区是 `sin1`。两边要在同一个地方，不然每次查询都很慢；打开 `/api/health` 可以核对。打开 SQL Editor，运行 `db/schema.sql`。
+1. **数据库**：Supabase 新建项目，现在在东京（ap-northeast-1），所以 `vercel.json` 里的地区是 `hnd1`。两边要在同一个地方，不然每次查询都很慢；打开 `/api/health` 可以核对。打开 SQL Editor，运行 `db/schema.sql`。
 2. **设置**：Vercel → 项目 → Settings → Environment Variables，按 `.env.example` 填。密钥只填在这里，不要写进代码。先用 Stripe 的测试密钥。
 3. **付款通知**：Stripe → Webhooks，地址填 `https://www.geniusaviationlabs.com/api/stripe`（一定要带 www，不带的会被跳转，通知进不来），接口版本 `2026-12-16.endive`，勾选：
    `checkout.session.completed`、`checkout.session.async_payment_succeeded`、`checkout.session.async_payment_failed`、`checkout.session.expired`、`charge.refunded`、`refund.failed`。
