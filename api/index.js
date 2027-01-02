@@ -288,8 +288,8 @@ async function route(request) {
   // vercel.json sends every /api/… here; the original path is in the address, or else in ?p=
   const path = /^\/api(\/index)?\/?$/.test(url.pathname) ? url.searchParams.get('p') || '' : url.pathname.slice(5);
   const at = `${m} ${path}`, host = new URL(site(request)).host, office = path.startsWith('admin/') || /^(login|login\/check|logout)$/.test(path);
-  // at the back office address there is no shop
-  if (!isLocal(host) && isAdminHost(host) && !office && at !== 'GET health') return reply({ error: 'not found' }, 404);
+  // no shop at the back office address, no back office anywhere else
+  if (!isLocal(host) && isAdminHost(host) !== office && at !== 'GET health') return reply({ error: 'not found' }, 404);
   if (at === 'GET product') return product();
   if (at === 'POST checkout') return checkout(request);
   if (at === 'GET receipt') return receipt(url);

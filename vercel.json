@@ -23,6 +23,17 @@
       ],
       "destination": "/admin",
       "permanent": false
+    },
+    {
+      "source": "/admin",
+      "missing": [
+        {
+          "type": "host",
+          "value": "geniusaviationlabs.spmanagement.top"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [

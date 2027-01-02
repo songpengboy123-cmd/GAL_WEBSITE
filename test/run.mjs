@@ -101,6 +101,8 @@ else {
   const office = { 'X-Forwarded-Host': 'office.test', Origin: 'http://office.test' };
   await sql('delete from shop.codes'); ok('后台网址能用后台', (await A('data', null, office)).status === 200 && (await post('login', { email: 'stranger@example.com' }, office)).status === 200);
   ok('后台网址上没有商店', (await buy(1, office)).status === 404 && (await fetch(SITE + '/api/product', { headers: office })).status === 404);
+  const shopHost = { 'X-Forwarded-Host': 'www.shop.test', Origin: 'http://www.shop.test' };
+  ok('官网网址上没有后台', (await A('data', null, shopHost)).status === 404 && (await post('login', { email: 'boss@example.com' }, shopHost)).status === 404 && (await fetch(SITE + '/api/product', { headers: shopHost })).status === 200);
   // order
   ok('数量不对被拒', (await Promise.all([0, 4, 1.5, -1, '2', null].map((q) => buy(q)))).every((x) => x.status === 400));
   ok('别的网站不能代下单', (await buy(1, { Origin: 'https://evil.example' })).status === 403);
