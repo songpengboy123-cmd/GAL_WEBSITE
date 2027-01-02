@@ -4,7 +4,7 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
-  "regions": ["dub1"],
+  "regions": ["sin1"],
   "functions": { "api/index.js": { "maxDuration": 30 } },
   "rewrites": [{ "source": "/api/:p*", "destination": "/api/index?p=:p*" }],
   "crons": [{ "path": "/api/sweep", "schedule": "0 18 * * *" }],

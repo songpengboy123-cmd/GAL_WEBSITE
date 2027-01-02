@@ -292,6 +292,10 @@ async function route(request) {
   if (at === 'GET receipt') return receipt(url);
   if (at === 'POST subscribe') return subscribe(request);
   if (at === 'POST stripe') return webhook(request);
+  if (at === 'GET health') { // is the database there, and is it next door? (the regions should match)
+    const t = Date.now(); await getProduct(); const open = Date.now() - t; await getProduct();
+    return reply({ ok: true, connect: open, query: Date.now() - t - open, here: process.env.VERCEL_REGION || null, database: (process.env.DATABASE_URL || '').match(/@[\w-]*?((?:ap|eu|us|ca|sa)-[a-z]+-\d)\./)?.[1] || null });
+  }
   if (at === 'GET sweep') { await sweep(); return reply({ ok: true }); } // only tidies what is overdue, so anyone may ask
   if (['POST login', 'POST login/check', 'POST logout'].includes(at)) return login(request, path);
   if (path.startsWith('admin/')) {
